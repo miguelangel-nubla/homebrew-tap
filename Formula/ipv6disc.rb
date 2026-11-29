@@ -1,8 +1,8 @@
 class Ipv6disc < Formula
   desc "Finds the hosts on the local network and their addresses, over IPv6 and IPv4"
   homepage "https://github.com/miguelangel-nubla/ipv6disc"
-  url "https://github.com/miguelangel-nubla/ipv6disc/archive/refs/tags/v0.27.0.tar.gz"
-  sha256 "d3b6c9715994176092326542d0b27f5068c7c4551ae132c9b7d796fdb954fd52"
+  url "https://github.com/miguelangel-nubla/ipv6disc/archive/refs/tags/v0.27.1.tar.gz"
+  sha256 "9e739067bc21723fe639543dfa37073c8fda3c23529463812474a2b3d1f78a6f"
   license "Apache-2.0"
   head "https://github.com/miguelangel-nubla/ipv6disc.git", branch: "main"
 
