@@ -84,7 +84,8 @@ jobs:
           [ -n "$changed" ] || exit 0
           message=""
           for name in $changed; do
-            version=$(sed -n 's|^  url ".*/tags/v\(.*\)\.tar\.gz"$|\1|p' "Formula/$name.rb")
+            # Of the version line, or of the source's URL.
+            version=$(sed -n 's|^  version "\(.*\)"$|\1|p; s|^  url ".*/tags/v\(.*\)\.tar\.gz"$|\1|p' "Formula/$name.rb" | head -n 1)
             message="$message${message:+, }$name $version"
           done
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
