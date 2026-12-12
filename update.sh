@@ -1,6 +1,7 @@
 #!/bin/sh
 # Makes a formula of a version. A formula of the release's archives, as ipv6ddns's from 0.32.0,
-# has four URLs, each with its checksum, read from the release's checksums.txt. Any other builds
+# has four URLs, each with its checksum, read from the release's checksums.txt; its version is
+# the one in those URLs, and a version line beside them fails brew audit. Any other builds
 # from source: its source is the one of the tag given, and its checksum that source's.
 #
 #	./update.sh ipv6ddns v1.2.3
@@ -12,19 +13,17 @@ name=$1 tag=$2
 formula=Formula/$name.rb
 
 if grep -q '/releases/download/' "$formula"; then
-version=${tag#v}
 base="https://github.com/miguelangel-nubla/$name/releases/download/$tag"
 
 sums=$(curl -fsSL "$base/checksums.txt")
 tmp=$(mktemp)
 cp "$formula" "$tmp"
-sed -i.bak -E "s|^  version \".*\"\$|  version \"$version\"|" "$tmp"
 for archive in Darwin_arm64 Darwin_x86_64 Linux_arm64 Linux_x86_64; do
 	file=${name}_$archive.tar.gz
 	sha=$(printf '%s\n' "$sums" | awk -v f="$file" '$2 == f {print $1}')
 	[ -n "$sha" ] || {
 		echo "update: $tag has no $file in its checksums.txt" >&2
-		rm -f "$tmp" "$tmp.bak"
+		rm -f "$tmp"
 		exit 1
 	}
 	# The URL of the archive, and the checksum on the line after it.
@@ -36,7 +35,7 @@ for archive in Darwin_arm64 Darwin_x86_64 Linux_arm64 Linux_x86_64; do
 	mv "$tmp.new" "$tmp"
 done
 cat "$tmp" >"$formula"
-rm -f "$tmp" "$tmp.bak"
+rm -f "$tmp"
 echo "update: $formula is of $tag"
 exit 0
 fi

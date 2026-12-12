@@ -69,8 +69,10 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             formulae=$(ls Formula | sed 's|\.rb$||' | tr '\n' ' ')
           fi
-          # The tap is this checkout, with the formulae as they are to be.
+          # The tap is a clone of this checkout, and so of its last commit: the formulae as
+          # they are to be are copied over it.
           brew tap miguelangel-nubla/tap "$GITHUB_WORKSPACE"
+          cp Formula/*.rb "$(brew --repository miguelangel-nubla/tap)/Formula/"
           brew trust miguelangel-nubla/tap 2>/dev/null || true
           for name in $formulae; do
             brew install --build-from-source "miguelangel-nubla/tap/$name"
@@ -84,8 +86,8 @@ jobs:
           [ -n "$changed" ] || exit 0
           message=""
           for name in $changed; do
-            # Of the version line, or of the source's URL.
-            version=$(sed -n 's|^  version "\(.*\)"$|\1|p; s|^  url ".*/tags/v\(.*\)\.tar\.gz"$|\1|p' "Formula/$name.rb" | head -n 1)
+            # Of the URL of the release's archives, or of the source's.
+            version=$(sed -n 's|^ *url ".*/releases/download/v\([^/]*\)/.*"$|\1|p; s|^  url ".*/tags/v\(.*\)\.tar\.gz"$|\1|p' "Formula/$name.rb" | head -n 1)
             message="$message${message:+, }$name $version"
           done
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

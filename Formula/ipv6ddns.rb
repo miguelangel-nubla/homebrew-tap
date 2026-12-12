@@ -1,7 +1,6 @@
 class Ipv6ddns < Formula
   desc "DNS names for every device on your network, wherever its addresses move"
   homepage "https://github.com/miguelangel-nubla/ipv6ddns"
-  version "0.32.1"
   license "Apache-2.0"
 
   on_macos do
