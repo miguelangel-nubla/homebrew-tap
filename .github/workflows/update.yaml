@@ -75,7 +75,7 @@ jobs:
           cp Formula/*.rb "$(brew --repository miguelangel-nubla/tap)/Formula/"
           brew trust miguelangel-nubla/tap 2>/dev/null || true
           for name in $formulae; do
-            brew install --build-from-source "miguelangel-nubla/tap/$name"
+            brew install "miguelangel-nubla/tap/$name"
             brew test "miguelangel-nubla/tap/$name"
             brew audit --strict --formula "miguelangel-nubla/tap/$name"
           done
