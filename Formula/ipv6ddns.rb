@@ -5,23 +5,23 @@ class Ipv6ddns < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.36.0/ipv6ddns_Darwin_arm64.tar.gz"
-      sha256 "4701e84ce527a72f42283ab4aecc89f9ee896091c7e236201b4db502e204a991"
+      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.37.0/ipv6ddns_Darwin_arm64.tar.gz"
+      sha256 "a979c388fea12a6223f24464be8d4a3226843650837a9337d6c1906bd78fcf74"
     end
     on_intel do
-      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.36.0/ipv6ddns_Darwin_x86_64.tar.gz"
-      sha256 "b2dad6e3df142e369406d6d89dae8a9f566475d5fe9e85e14541c4e6c644fc08"
+      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.37.0/ipv6ddns_Darwin_x86_64.tar.gz"
+      sha256 "963ecf5d3ebfa115ab0b317d5b9bc9ed1a417bbb8a820e4076622608b4778742"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.36.0/ipv6ddns_Linux_arm64.tar.gz"
-      sha256 "9007a679c90c893555d02dc03a88efec968feb5959a3e8da8d6e7247b6c18766"
+      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.37.0/ipv6ddns_Linux_arm64.tar.gz"
+      sha256 "635f05e8b210f3701869943292d9b09a6cb5469d43e2561e830661a0ee1eedc4"
     end
     on_intel do
-      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.36.0/ipv6ddns_Linux_x86_64.tar.gz"
-      sha256 "1a40998d537a063a581a2cfdd95fb2fc2d805e9abf6589b068574dec18af531b"
+      url "https://github.com/miguelangel-nubla/ipv6ddns/releases/download/v0.37.0/ipv6ddns_Linux_x86_64.tar.gz"
+      sha256 "c2874ce0212a6cbde1f5fd902505c75068934fe43a5855e7c84d53c5f22b3281"
     end
   end
 
